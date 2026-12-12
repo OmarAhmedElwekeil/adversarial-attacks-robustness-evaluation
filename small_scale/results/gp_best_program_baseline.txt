@@ -1,0 +1,13 @@
+Best GP program vs baseline
+
+Tree (prefix form):
+  checker(blur(X), -0.976)
+
+Size: 4 nodes | height: 2 | train ASR: 40.00%
+
+Step-by-step:
+S1 = blur(X)   # 3×3 Gaussian blur (removes fine texture)
+S2 = checker(S1, c=-0.976)   # add pixel checkerboard × -0.049 (high-frequency pattern)
+x_adv = clip(x + clip(S2 − x, −ε, ε), 0, 1)   # project to the ε-ball
+
+RAW:checker(blur(X), -0.976)

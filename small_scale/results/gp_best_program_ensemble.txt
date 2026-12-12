@@ -1,0 +1,12 @@
+Best GP program vs ensemble (soft)
+
+Tree (prefix form):
+  checker(X, -0.609)
+
+Size: 3 nodes | height: 1 | train ASR: 36.73%
+
+Step-by-step:
+S1 = checker(X, c=-0.609)   # add pixel checkerboard × -0.030 (high-frequency pattern)
+x_adv = clip(x + clip(S1 − x, −ε, ε), 0, 1)   # project to the ε-ball
+
+RAW:checker(X, -0.609)
